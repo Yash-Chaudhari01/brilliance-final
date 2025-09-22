@@ -1,0 +1,1 @@
+export const api='http://43.204.143.182:8080'
