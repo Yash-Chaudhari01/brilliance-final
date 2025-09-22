@@ -23,7 +23,7 @@ const AdminPanel = ({ user, onLogout, onNavigateToDashboard, onNavigateToReviews
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('`${api}/`/product');
+      const response = await axios.get('http://localhost:8080/product');
       setProducts(response.data);
     } catch (err) {
       console.error('Error fetching products:', err);
@@ -55,10 +55,10 @@ const AdminPanel = ({ user, onLogout, onNavigateToDashboard, onNavigateToReviews
       };
 
       if (editingProduct) {
-        await axios.put(`${api}/product/${editingProduct.id}`, productData);
+        await axios.put(`http://localhost:8080/product/${editingProduct.id}`, productData);
         setSuccess('Product updated successfully!');
       } else {
-        await axios.post('`${api}/`/product', productData);
+        await axios.post('http://localhost:8080/product', productData);
         setSuccess('Product created successfully!');
       }
 
@@ -89,7 +89,7 @@ const AdminPanel = ({ user, onLogout, onNavigateToDashboard, onNavigateToReviews
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
         setLoading(true);
-        await axios.delete(``${api}/`/product/${productId}`);
+        await axios.delete(`http://localhost:8080/product/${productId}`);
         setSuccess('Product deleted successfully!');
         fetchProducts(); 
       } catch (err) {
